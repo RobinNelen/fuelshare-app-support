@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel Share manual</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; color: #e8e6e1;
+      background: radial-gradient(1200px 600px at 50% -200px, #2a2418 0%, #0c0d11 60%) fixed, #0c0d11; }
+    header { text-align: center; padding: 3rem 1.25rem 1rem; }
+    header img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 40px rgba(232, 176, 74, .28); }
+    header .brand { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; letter-spacing: .02em; margin: .8rem 0 .2rem; color: #fff; }
+    header .tag { color: #a39886; font-size: .95rem; margin: 0; }
+    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; }
+    nav a { color: #e8e6e1; text-decoration: none; padding: .45rem 1rem; border-radius: 999px; border: 1px solid #3a3428; font-size: .95rem; }
+    nav a.on, nav a:hover { background: #f4efe4; color: #1a140c; border-color: #f4efe4; }
+    main { max-width: 44rem; margin: 1.5rem auto 3rem; padding: 2rem 1.75rem; background: rgba(22, 20, 16, .82); border: 1px solid #2c281f; border-radius: 20px; }
+    h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; color: #fff; }
+    h2 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; color: #fff; }
+    p, li { margin: .45rem 0; }
+    a { color: #e8c27a; }
+    code, .ex { background: #1c1914; padding: .1rem .35rem; border-radius: 6px; font-size: .92em; }
+    table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
+    th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid #2c281f; vertical-align: top; }
+    .meta { color: #a39886; font-size: .95rem; }
+    .toc { list-style: none; padding: 0; margin: .2rem 0 .6rem; }
+    .toc li { margin: .2rem 0; }
+    footer { text-align: center; color: #6d6458; font-size: .85rem; padding: 0 1rem 2.5rem; }
+    @media (max-width: 480px) { main { margin: 1rem .75rem 2rem; padding: 1.25rem 1rem; } header { padding-top: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="Fuel Share app icon">
+    <div class="brand">Fuel Share</div>
+    <p class="tag">How Fuel Share works</p>
+    <nav><a href="index.html">About</a><a href="manual.html" class="on">Manual</a><a href="support.html">Support</a></nav>
+  </header>
+  <main>
+    <h1>How Fuel Share works</h1>
+    <p class="meta">This is the same explanation as the Info page in Fuel Share 1.4.0, including Norway, Sweden and Switzerland.</p>
+    <ul class="toc">
+      <li><a href="#trip">The trip</a></li>
+      <li><a href="#countries">Countries, currency and units</a></li>
+      <li><a href="#energy">Official figure and car display</a></li>
+      <li><a href="#loss">Car display and charging loss</a></li>
+      <li><a href="#real">Real-world estimate</a></li>
+      <li><a href="#prices">Automatic prices</a></li>
+      <li><a href="#split">Split formula and worked example</a></li>
+      <li><a href="#shares">Shares, tip and toll</a></li>
+    </ul>
+
+    <h2 id="trip">The trip</h2>
+    <p>Fuel Share adds up the fuel for a trip, then adds any tip and toll, then splits that total between the people who pay.</p>
+    <p>You enter the distance, the consumption and the price. Official prices and official consumption figures are optional. They describe a country or a model, not one station, and the app does not label them as today.</p>
+    <p>When Round trip is on, the distance you entered is counted twice. When it is off, the distance is counted once.</p>
+
+    <h2 id="countries">Countries, currency and units</h2>
+    <p>The EUR/US switch changes distance and volume. Currency follows the country.</p>
+    <ul>
+      <li>Belgium, France, Germany and the Netherlands use EUR. Metric units: km, litres, kWh/100 km, and a car display in Wh/km.</li>
+      <li>Norway uses NOK. Norway is in the EEA, not the EU. Metric units, including Wh/km.</li>
+      <li>Sweden uses SEK. Sweden is in the EU. Metric units, including Wh/km.</li>
+      <li>Switzerland uses CHF. Switzerland is not in the EU or the EEA. Metric units, including Wh/km.</li>
+      <li>The United States uses USD. Miles, gallons, official electric consumption in mi/kWh, and a car display in Wh/mi.</li>
+    </ul>
+    <p>Amounts use 2 decimal places, rounded half up.</p>
+    <ul>
+      <li>EUR keeps the existing style, for example €13.00.</li>
+      <li>USD keeps the existing style, for example $13.00.</li>
+      <li>NOK and SEK use the ISO code and a comma, so they are not confused with each other. Both are often written “kr”. An example is 25,67 NOK. Field labels look like Price (NOK/L) and Tip (NOK), or Price (SEK/L) and Tip (SEK).</li>
+      <li>CHF uses the ISO code and a point, for example CHF 2.12. Field labels look like Price (CHF/L) and Tip (CHF).</li>
+    </ul>
+    <p>Price units follow the fuel and the currency: €/L, NOK/L, SEK/L, CHF/L or $/gal, and the same pattern for kWh, kg and distance.</p>
+    <ul>
+      <li>Wh/km and kWh/100 km. 1000 Wh = 1 kWh, so 160 Wh/km = 16 kWh/100 km. Dividing Wh/km by 10 gives kWh/100 km. In US mode the car display is Wh/mi. 160 Wh/km equals 160 × 1.609344 Wh/mi, which is 257.495 Wh/mi.</li>
+      <li>L/100 km. Litres = 0.01 × km × (L/100 km).</li>
+      <li>mpg. Gallons = miles ÷ mpg.</li>
+      <li>MPGe is not the electric figure stored in this app. An EPA electric car is stored as mi/kWh = 100 / combE. A metric EPA number is a unit conversion of that figure, not a WLTP test. The mile used there is 1.609344 km. Official US electric consumption stays mi/kWh. It is not rewritten as kWh per 100 miles.</li>
+      <li>Hydrogen uses kg/100 km, or mi/kg (combMpk). Not MPGe.</li>
+    </ul>
+
+    <h2 id="energy">Official figure and car display</h2>
+    <p>An electric car can use either figure.</p>
+    <ul>
+      <li>Official WLTP/EPA. The published figure. It already includes charging losses. The app does not apply a charging-loss percent to it. In the United States that official figure stays mi/kWh.</li>
+      <li>Car display (battery). The figure from the car’s trip computer. It is the energy that left the battery. It does not include charging losses until you add the optional charging-loss percent.</li>
+    </ul>
+    <p>Price per kWh uses the consumption field. Price per km, or price per mile, does not. In per-distance mode the fuel cost is the distance multiplied by that price.</p>
+
+    <h2 id="loss">Car display and charging loss</h2>
+    <p>One info button, on Charging loss %, explains both the car display and the charging loss. There is no separate button on Car display. The other two info buttons are Energy figure and Real-world estimate.</p>
+    <p>Car display is the energy the car’s trip computer shows leaving the battery, without charging losses. The unit is Wh/km in EUR mode and Wh/mi in US mode. 160 Wh/km is the same energy as 257.495 Wh/mi.</p>
+    <p>The charging-loss percent is then added on top. The app turns the figure into Wh/km (a Wh/mi value is divided by 1.609344), then into kWh/100 km by dividing by 10, then divides by (1 − loss).</p>
+    <p>Reick et al., Vehicles 2021, measured AC charging losses of 12.79–20.42%. The default is the low end, 12.79%. This is not a legal standard. <a href="https://doi.org/10.3390/vehicles3040043">https://doi.org/10.3390/vehicles3040043</a></p>
+    <p>Official WLTP/EPA figures already include charging losses, so the percent is not applied to them.</p>
+
+    <h2 id="real">Real-world estimate</h2>
+    <p>Optional, and off unless you turn it on. It is not an official figure.</p>
+    <p>ADAC Ecotest/Autotest, procedure from January 2026: about +17–30% versus WLTP. When the switch is on, the default is the low end of that range. It applies only to an official figure, which is multiplied by 1 + percent / 100. <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/stromverbrauch-elektroautos-adac-test/">ADAC Ecotest/Autotest</a></p>
+
+    <h2 id="prices">Automatic prices</h2>
+    <p>Automatic fills an official national figure when this app has one for that country and fuel. Manual is the price you type. If you edit the price while Automatic is on, and an official series exists, the field switches to Manual.</p>
+    <p>The line under an official price is the source and the date of the figure. It does not say today. Weekly series fall back to Manual when the figure is older than 14 days. The app still shows that last figure once. Monthly averages from Statistics Norway and the Swiss Federal Statistical Office stay automatic for 62 days measured from the end of the month. After that, the caption is: “The official monthly figure is older than 62 days, so the price is now Manual.”</p>
+    <p>The figures below are the ones checked against the primary documents for this edition of the manual (1 December 2026). The app reads the latest row it can, so a later publication replaces them. The caption in the app is that later row’s own date.</p>
+    <ul>
+      <li>Belgium. Official maximum from FPS Economy / Statbel. The label’s source name is FPS Economy. This is a legal cap, including VAT, not an average. Petrol, diesel and LPG.</li>
+      <li>Netherlands. Official average from CBS, table 80416ned, for Euro95, diesel and LPG.</li>
+      <li>Germany. EU Weekly Oil Bulletin, prices with taxes. An official average for Euro-super 95 (E5), diesel and LPG motor fuel. The bulletin is in EUR per 1 000 litres. The app divides by 1 000. <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">Weekly Oil Bulletin</a></li>
+      <li>France. DGEC weekly pump prices, prix TTC. The default petrol is SP95-E10. If that week is older than 14 days, or the file cannot be read, the app uses the EU Weekly Oil Bulletin and labels it Euro-super 95.</li>
+      <li>United States. EIA weekly public HTML tables for regular gasoline and on-highway diesel (ULSD). No API key. U.S. LPG stays Manual. Heating propane is a different product.</li>
+      <li>Norway. Statistics Norway (SSB), StatBank table 09654, “Prices on engine fuel (NOK per litre)”, average retail prices including taxes and fees. This is an official average, not a maximum. The theme page <a href="https://www.ssb.no/en/energi-og-industri/olje-og-gass/statistikk/sal-av-petroleumsprodukt">Sales of petroleum products</a> was updated 19 November 2026. The October 2026 row is motor gasoline, lead-free 95 octane, 25.67 NOK/L, and dutiable diesel, 27.26 NOK/L. There is no LPG series in that table, so LPG stays Manual. Norway is in the EEA, not the EU.</li>
+      <li>Sweden. European Commission, Weekly Oil Bulletin, prices with taxes, bulletin date 23 November 2026. The sheet gives euro per 1 000 litres, not SEK. On that row the euro-per-SEK rate is 0.0889877641824249, which is 11.2375 SEK per EUR. The app divides the euro price per litre by that rate and says so. Petrol is 15.276 SEK/L. Diesel is 20.385 SEK/L. The price field shows those as 15,276 and 20,385. Recent weeks have no LPG figure, so LPG stays Manual. Sweden is in the EU and the currency in the app is SEK.</li>
+      <li>Switzerland. Swiss Federal Statistical Office (FSO), dataset su-d-05.02.91, “Durchschnittspreise für Energie und Treibstoffe”, monthly average retail prices including taxes. The portal asset <a href="https://statistik.admin.ch/de/asset/36970598">36970598</a> was published 3 November 2026 and the series runs through 31 October 2026. In the sheet “Monat - Mois”, October 2026 is Bleifrei 95 at 2.12 CHF/L and Diesel at 2.41 CHF/L. The caption is an official monthly average, not a maximum. The FSO says these averages are a by-product of the consumer price index. Household electricity columns in that workbook are not a public-charging price and are not used. There is no motor-LPG figure, so LPG stays Manual. Switzerland is not in the EU or the EEA.</li>
+    </ul>
+    <p>Electricity, hydrogen, and United States LPG stay Manual. Norway, Sweden and Switzerland LPG stay Manual. Those three countries do not start electricity at 0,38. Their caption is “No official figure, enter the price yourself.” A household tariff is not a public-charging price.</p>
+    <p>When there is no official national public-charging price, electricity in Belgium and the United States starts at 0,38 in the local currency. Belgium shows “Default 0.38 €/kWh — no official figure, edit as needed”. The United States uses the same number, not a conversion: “Default 0.38 $/kWh — no official figure, edit as needed”.</p>
+
+    <h2 id="split">Split formula and worked example</h2>
+    <p>For petrol, diesel, LPG, electricity or hydrogen in kilometres: amount = 0.01 × km × consumption per 100 km. Fuel cost = amount × price.</p>
+    <p>In miles, liquid fuel uses gallons = miles ÷ mpg. Electricity uses kWh = miles ÷ (mi/kWh). Hydrogen uses kg = miles ÷ (mi/kg).</p>
+    <p>Price per km or per mile: fuel cost = distance × that price. Consumption is not used. A round trip doubles the distance first.</p>
+    <p>This example is one way, so the distance is not doubled. Tip and toll are 0 on a fresh trip. They are filled in here so you can see that they are added. The numbers are what the app calculates for these inputs.</p>
+    <p>One way, 180 km, 5.5 L/100 km, €1.70 per litre, tip €2.00, toll €6.00, 3 people, everyone pays an equal share.</p>
+    <p>Litres = 0.01 × 180 × 5.5 = 9.9. Fuel cost = 9.9 × 1.70 = €16.83. Total = 16.83 + 2.00 + 6.00 = €24.83. The total is rounded half up to the cent, then split by equal weights. Two cents are left over, so the earlier people receive them.</p>
+    <table>
+      <tbody>
+        <tr><th>Fuel</th><td>9.9 liter</td></tr>
+        <tr><th>Fuel cost</th><td>€16.83</td></tr>
+        <tr><th>Tip</th><td>€2.00</td></tr>
+        <tr><th>Toll</th><td>€6.00</td></tr>
+        <tr><th>Total</th><td>€24.83</td></tr>
+        <tr><th>Driver</th><td>€8.28</td></tr>
+        <tr><th>Passenger 2</th><td>€8.28</td></tr>
+        <tr><th>Passenger 3</th><td>€8.27</td></tr>
+      </tbody>
+    </table>
+    <p>The names are the ones a new trip starts with. The second and third people are Passenger 2 and Passenger 3. The shares add up to the total.</p>
+
+    <h2 id="shares">Shares, tip and toll</h2>
+    <ul>
+      <li>Driver doesn’t pay. The driver stays on the list and their share of the money is zero. The total is split between the people who pay.</li>
+      <li>Adjust shares. Each person has a share of the trip. Someone who does not pay, or whose share is zero, is left out. The shares are weights, so they do not need to add up to 100%.</li>
+      <li>Tip and toll are added after the fuel cost. A new install starts at 0. A fresh trip starts at 0. A tip or toll already saved on this device is left as it is.</li>
+    </ul>
+    <p>The total is rounded half up to the cent, then split by those weights. If a cent is left over and two people are equally close, the earlier person gets it. The shares add up to the total.</p>
+    <p>You can share a text summary and include your own https payment link. History stays on this device, with a paid or unpaid mark for each person.</p>
+    <p class="meta">Questions: <a href="support.html">support</a>.</p>
+  </main>
+  <footer>© 2026 Robin Nelen · Nelen Consult</footer>
+</body>
+</html>
