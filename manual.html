@@ -44,7 +44,8 @@
     <ul class="toc">
       <li><a href="#trip">The trip</a></li>
       <li><a href="#countries">Countries, currency and units</a></li>
-      <li><a href="#energy">Official figure and car display</a></li>
+      <li><a href="#models">Official car models</a></li>
+        <li><a href="#energy">Official figure and car display</a></li>
       <li><a href="#loss">Car display and charging loss</a></li>
       <li><a href="#real">Real-world estimate</a></li>
       <li><a href="#prices">Automatic prices</a></li>
@@ -80,6 +81,14 @@
       <li>mpg. Gallons = miles ÷ mpg.</li>
       <li>MPGe is not the electric figure stored in this app. An EPA electric car is stored as mi/kWh = 100 / combE. A metric EPA number is a unit conversion of that figure, not a WLTP test. The mile used there is 1.609344 km. Official US electric consumption stays mi/kWh. It is not rewritten as kWh per 100 miles.</li>
       <li>Hydrogen uses kg/100 km, or mi/kg (combMpk). Not MPGe.</li>
+    </ul>
+
+    <h2 id="models">Official car models</h2>
+    <p>The Official models picker is built from official European and United States government passenger-car datasets. Every entry shows its source and model year. Real-world consumption is often higher, and you can always add your own car manually.</p>
+    <ul>
+      <li><strong>European models (2015–2026).</strong> Built with official European type-approval data (EU WLTP and NEDC) from <a href="https://opendata.rdw.nl/Voertuigen/Open-Data-RDW-Gekentekende_voertuigen_brandstof/8ys7-d773">RDW Open Data</a> (Rijksdienst voor het Wegverkeer — Netherlands Vehicle Authority, CC0 1.0 Public Domain). Covers 17,904 European passenger-car entries across 86 makes, including petrol, diesel, factory LPG, electric, hybrid, plug-in hybrid, and hydrogen models.</li>
+      <li><strong>United States models (2015–2027).</strong> Built with official US EPA <a href="https://www.fueleconomy.gov/feg/download.shtml">fueleconomy.gov</a> data (US public domain, 15,260 entries), plus published Hyundai Motor WLTP estimates for the 2026 NEXO.</li>
+      <li><strong>Unit system priority and conversions.</strong> In EUR mode, European models appear first; in US mode, US EPA models appear first. Viewing a model in the other unit system applies an exact unit conversion only (235.215 ÷ mpg or L/100 km, and 1.609344 km per mile) — never an estimated test-cycle conversion.</li>
     </ul>
 
     <h2 id="energy">Official figure and car display</h2>
